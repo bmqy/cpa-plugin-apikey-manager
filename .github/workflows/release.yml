@@ -30,6 +30,10 @@ jobs:
             goos: linux
             goarch: amd64
             extension: so
+          - runner: ubuntu-22.04-arm
+            goos: linux
+            goarch: arm64
+            extension: so
           - runner: windows-latest
             goos: windows
             goarch: amd64

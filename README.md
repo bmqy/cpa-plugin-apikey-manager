@@ -40,7 +40,7 @@ plugins:
 
 ## 手动构建
 
-在 GitHub Actions 中运行 `Manual build plugin artifacts`，输入版本号后即可构建 Linux、Windows 和 macOS 动态库。构建结果会将动态库文件和 `checksums.txt` 作为 Actions Artifact 提供下载，并保留 7 天；该工作流不会创建 GitHub Release，也不会在 Artifact 内再嵌套平台 ZIP。
+在 GitHub Actions 中运行 `Manual build plugin artifacts`，输入版本号后即可构建 Linux amd64/arm64、Windows amd64 和 macOS amd64/arm64 动态库。构建结果会将动态库文件和 `checksums.txt` 作为 Actions Artifact 提供下载，并保留 7 天；该工作流不会创建 GitHub Release，也不会在 Artifact 内再嵌套平台 ZIP。
 
 ## 构建
 
@@ -56,6 +56,8 @@ go build -buildmode=c-shared -o api-key-manager.so .
 - macOS：`api-key-manager.dylib`
 - Windows：`api-key-manager.dll`
 
+Linux ARM64 产物用于 `linux/arm64` 的 CLIProxyAPI 宿主。容器内需启用动态插件支持，并将插件放入 `plugins.dir`；musl 或不支持动态插件的宿主不能加载该 `.so`。
+
 将产物放入 CLIProxyAPI 配置的 `plugins.dir`，例如：
 
 ```text
@@ -66,7 +68,7 @@ plugins/api-key-manager.so
 
 仓库内的 `.github/workflows/release.yml` 会在推送 `v*.*.*` 标签或手动执行 workflow 时触发：
 
-- 构建 Linux amd64、Windows amd64、macOS amd64、macOS arm64 动态库；
+- 构建 Linux amd64/arm64、Windows amd64、macOS amd64/arm64 动态库；
 - 为每个平台生成符合 CLIProxyAPI 插件商店格式的 ZIP；
 - 在 Release 中上传全部 ZIP 和 `checksums.txt`；
 - 使用 GitHub Actions 的 `contents: write` 权限创建 Release。
